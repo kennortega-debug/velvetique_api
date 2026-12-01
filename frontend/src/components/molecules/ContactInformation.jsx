@@ -1,4 +1,4 @@
-import ContactInfoItem from "../../molecules/ContactInfoItem/ContactInfoItem";
+import ContactInfoItem from "../molecules/ContactInfoItem";
 
 const ContactInformation = () => {
   return (

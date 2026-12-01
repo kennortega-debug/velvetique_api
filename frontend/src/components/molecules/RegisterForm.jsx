@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 
-import { Button } from "../../atoms/Button";
-import Input from "../../atoms/TextInput";
+import { Button } from "../atoms/Button";
+import Input from "../atoms/TextInput";
 
 const RegisterForm = ({
   nombre,

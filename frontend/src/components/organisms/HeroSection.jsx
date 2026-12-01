@@ -1,4 +1,5 @@
-import { Button } from "../atoms/Button";
+
+import { Link } from "react-router";
 
 const HeroSection = () => {
   return (
@@ -16,7 +17,9 @@ const HeroSection = () => {
           Belleza limpia que te nutre, realza y empodera.
         </p>
 
-        <Button variant="primary">SHOP NOW</Button>
+        <Link to="/shop" className="btn btn-primary">
+          SHOP NOW
+        </Link>
       </div>
     </section>
   );

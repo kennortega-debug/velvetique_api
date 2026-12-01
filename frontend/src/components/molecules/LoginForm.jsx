@@ -1,5 +1,6 @@
-import { Button } from "../../atoms/Button";
-import Input from "../../atoms/TextInput";
+import { Button } from "../atoms/Button";
+import Input from "../atoms/TextInput";
+import { Link } from "react-router";
 
 const LoginForm = ({
   email,

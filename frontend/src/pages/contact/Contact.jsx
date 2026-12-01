@@ -4,8 +4,8 @@ import "./Contact.scss";
 import { Header } from "../../components/organisms/Header";
 import { Footer } from "../../components/organisms/Footer";
 
-import ContactIntro from "../../components/molecules/ContactIntro/ContactIntro";
-import ContactSection from "../../components/organisms/ContactSection/ContactSection";
+import ContactIntro from "../../components/molecules/ContactIntro";
+import ContactSection from "../../components/molecules/ContactSection";
 
 const Contact = () => {
   return (

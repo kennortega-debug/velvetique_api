@@ -1,5 +1,5 @@
-import ContactInformation from "../ContactInformation/ContactInformation";
-import ContactForm from "../../molecules/ContactForm/ContactForm";
+import ContactInformation from "../molecules/ContactInformation";
+import ContactForm from "../molecules/ContactForm";
 
 const ContactSection = () => {
   return (

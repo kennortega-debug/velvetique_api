@@ -1,5 +1,5 @@
-import LoginHeader from "../../molecules/LoginHeader/LoginHeader";
-import LoginForm from "../../molecules/LoginForm/LoginForm";
+import LoginHeader from "../molecules/LoginHeader";
+import LoginForm from "../molecules/LoginForm";
 
 const LoginSection = ({
   email,

@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
+import "./Admin.scss";
 
-import AdminTemplate from "../components/templates/AdminTemplate";
+import AdminTemplate from "../../components/Templates/AdminTemplate";
 
-import { useAdminData } from "../hooks/useAdminData";
-import { useProductManagement } from "../hooks/useProductManagement";
-import { useUserManagement } from "../hooks/useUserManagement";
+import { useAdminData } from "../../services/useAdminData";
+import { useProductManagement } from "../../services/useProductManagement";
+import useUserManagement from "../../services/useUserManagement";
 
 const Admin = () => {
   const navigate = useNavigate();

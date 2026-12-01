@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import "./Register.scss";
 
 import { usuariosMock } from "../../mocks/usuarioMock";
-import RegisterSection from "../../components/organisms/RegisterSection/RegisterSection";
+import RegisterSection from "../../components/organisms/RegisterSection";
 
 const Register = () => {
   const [nombre, setNombre] = useState("");

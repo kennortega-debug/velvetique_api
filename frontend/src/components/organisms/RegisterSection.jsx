@@ -1,5 +1,5 @@
-import RegisterHeader from "../../molecules/RegisterHeader/RegisterHeader";
-import RegisterForm from "../../molecules/RegisterForm/RegisterForm";
+import RegisterHeader from "../molecules/RegisterHeader";
+import RegisterForm from "../molecules/RegisterForm";
 
 const RegisterSection = (props) => {
   return (

@@ -1,4 +1,4 @@
-import AdminSidebar from "../molecules/";
+import AdminSidebar from "../molecules/AdminSidebar";
 import AdminHeader from "../molecules/AdminHeader";
 
 import Dashboard from "../organisms/Dashboard";

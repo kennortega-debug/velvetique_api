@@ -1,4 +1,5 @@
 import { Button } from "../atoms/Button";
+import { Link } from "react-router";
 
 const PromoContent = () => {
   return (
@@ -17,7 +18,9 @@ const PromoContent = () => {
         ¡Mima tu piel hoy!
       </p>
 
-      <Button variant="secondary">SHOP NOW</Button>
+      <Link to="/shop" className="btn btn-secondary">
+        SHOP NOW
+      </Link>
     </div>
   );
 };

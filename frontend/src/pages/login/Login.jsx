@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import "./Login.scss";
 
 import { iniciarSesion } from "../../services/loginService";
-import LoginSection from "../../components/organisms/LoginSection/LoginSection";
+import LoginSection from "../../components/organisms/LoginSection";
 
 const Login = () => {
   const [email, setEmail] = useState("");
