@@ -24,8 +24,9 @@ services:
       - key: CORS_ALLOWED_ORIGINS
         value: https://velvetique-frontend.onrender.com
 
-  - type: static
+  - type: web
     name: velvetique-frontend
+    runtime: static
     rootDir: frontend
     buildCommand: npm ci && npm run build
     staticPublishPath: dist
