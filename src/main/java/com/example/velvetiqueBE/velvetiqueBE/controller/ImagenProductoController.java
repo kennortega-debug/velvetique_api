@@ -32,7 +32,8 @@ public class ImagenProductoController {
     private final ProductoService productoService;
     private final ImgBBUploadService imgBBUploadService;
 
-    public ImagenProductoController(ImagenProductoService imagenProductoService, ProductoService productoService,\n            ImgBBUploadService imgBBUploadService) {
+    public ImagenProductoController(ImagenProductoService imagenProductoService, ProductoService productoService,
+            ImgBBUploadService imgBBUploadService) {
         this.imagenProductoService = imagenProductoService;
         this.productoService = productoService;
         this.imgBBUploadService = imgBBUploadService;
