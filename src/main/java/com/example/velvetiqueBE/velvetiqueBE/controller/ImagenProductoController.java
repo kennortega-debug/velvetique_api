@@ -7,6 +7,11 @@ import com.example.velvetiqueBE.velvetiqueBE.service.ProductoService;
 import jakarta.validation.Valid;
 import java.util.List;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.web.bind.annotation.RequestPart;
+import org.springframework.web.multipart.MultipartFile;
+import java.io.IOException;
+import java.util.Map;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -24,10 +29,12 @@ public class ImagenProductoController {
 
     private final ImagenProductoService imagenProductoService;
     private final ProductoService productoService;
+    private final com.example.velvetiqueBE.velvetiqueBE.service.ImgBBUploadService imgBBUploadService;
 
-    public ImagenProductoController(ImagenProductoService imagenProductoService, ProductoService productoService) {
+    public ImagenProductoController(ImagenProductoService imagenProductoService, ProductoService productoService, com.example.velvetiqueBE.velvetiqueBE.service.ImgBBUploadService imgBBUploadService) {
         this.imagenProductoService = imagenProductoService;
         this.productoService = productoService;
+        this.imgBBUploadService = imgBBUploadService;
     }
 
     @GetMapping
