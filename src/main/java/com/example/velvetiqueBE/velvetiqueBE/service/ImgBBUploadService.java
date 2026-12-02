@@ -18,7 +18,7 @@ public class ImgBBUploadService {
     private final String apiKey;
     private final RestClient restClient = RestClient.create();
 
-    public ImgBBUploadService(@Value("${IMGBB_API_KEY:}") String apiKey) {
+    public ImgBBUploadService(@Value("${app.imgbb.api-key:}") String apiKey) {
         this.apiKey = apiKey;
     }
 
