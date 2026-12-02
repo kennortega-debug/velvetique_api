@@ -1,7 +1,6 @@
 package com.example.velvetiqueBE.velvetiqueBE.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import java.io.IOException;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.http.MediaType;
