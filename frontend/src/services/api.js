@@ -9,13 +9,13 @@ export function setBearerToken(token) {
 
 export async function apiRequest(path, { method = "GET", body, auth = true } = {}) {
   const headers = {};
-  if (body !== undefined) headers["Content-Type"] = "application/json";
+  const isFormData = typeof FormData !== "undefined" && body instanceof FormData;\n  if (body !== undefined && !isFormData) headers["Content-Type"] = "application/json";
   if (auth && bearerToken) headers.Authorization = `Bearer ${bearerToken}`;
 
   const response = await fetch(`${API_BASE_URL}${path}`, {
     method,
     headers,
-    body: body === undefined ? undefined : JSON.stringify(body),
+    body: body === undefined ? undefined : isFormData ? body : JSON.stringify(body),
   });
 
   if (!response.ok) {
