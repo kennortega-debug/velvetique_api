@@ -128,14 +128,46 @@ const ProductForm = ({
           </select>
         </div>
 
-        <Input
-          id="image"
-          name="image"
-          label="Imagen del producto"
-          placeholder="URL de la imagen"
-          value={formProducto.image || ""}
-          onChange={manejarCambio}
-        />
+        <div className="form-field wide">
+          <label htmlFor="imageFile">Imagen del producto</label>
+          <input
+            id="imageFile"
+            name="imageFile"
+            type="file"
+            accept="image/*"
+            onChange={(event) => {
+              const file = event.target.files?.[0] || null;
+              cambiarProducto({
+                imageFile: file,
+                imagePreview: file ? URL.createObjectURL(file) : "",
+                image: file ? "" : formProducto.image || "",
+              });
+            }}
+          />
+          <small>Selecciona una imagen JPG, PNG, WebP o GIF (máximo 10 MB).</small>
+          <label htmlFor="image">O utiliza una URL pública</label>
+          <input
+            id="image"
+            name="image"
+            type="url"
+            placeholder="https://..."
+            value={formProducto.image || ""}
+            onChange={(event) => {
+              cambiarProducto({
+                image: event.target.value,
+                imageFile: null,
+                imagePreview: "",
+              });
+            }}
+          />
+          {(formProducto.imagePreview || formProducto.image) && (
+            <img
+              src={formProducto.imagePreview || formProducto.image}
+              alt="Vista previa del producto"
+              style={{ maxWidth: "160px", maxHeight: "160px", objectFit: "contain" }}
+            />
+          )}
+        </div>
 
         <div className="form-field">
           <label htmlFor="visible">Visibilidad</label>
