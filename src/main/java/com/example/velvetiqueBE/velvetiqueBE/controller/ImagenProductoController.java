@@ -3,16 +3,18 @@ package com.example.velvetiqueBE.velvetiqueBE.controller;
 import com.example.velvetiqueBE.velvetiqueBE.Dtos.ImagenProductoDto;
 import com.example.velvetiqueBE.velvetiqueBE.model.ImagenProducto;
 import com.example.velvetiqueBE.velvetiqueBE.service.ImagenProductoService;
+import com.example.velvetiqueBE.velvetiqueBE.service.ImgBBUploadService;
 import com.example.velvetiqueBE.velvetiqueBE.service.ProductoService;
 import jakarta.validation.Valid;
 import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
-import org.springframework.web.bind.annotation.RequestPart;
-import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
+import java.util.List;
 import java.util.Map;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.RequestPart;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -29,9 +31,9 @@ public class ImagenProductoController {
 
     private final ImagenProductoService imagenProductoService;
     private final ProductoService productoService;
-    private final com.example.velvetiqueBE.velvetiqueBE.service.ImgBBUploadService imgBBUploadService;
+    private final ImgBBUploadService imgBBUploadService;
 
-    public ImagenProductoController(ImagenProductoService imagenProductoService, ProductoService productoService, com.example.velvetiqueBE.velvetiqueBE.service.ImgBBUploadService imgBBUploadService) {
+    public ImagenProductoController(ImagenProductoService imagenProductoService, ProductoService productoService,\n            ImgBBUploadService imgBBUploadService) {
         this.imagenProductoService = imagenProductoService;
         this.productoService = productoService;
         this.imgBBUploadService = imgBBUploadService;
