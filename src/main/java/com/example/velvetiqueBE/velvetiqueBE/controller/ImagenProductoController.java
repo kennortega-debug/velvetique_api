@@ -37,6 +37,20 @@ public class ImagenProductoController {
         this.imgBBUploadService = imgBBUploadService;
     }
 
+    @PostMapping(value = "/upload", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public Map<String, String> upload(@RequestPart("image") MultipartFile image) throws IOException {
+        if (image.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Debes seleccionar una imagen.");
+        }
+        if (image.getContentType() == null || !image.getContentType().toLowerCase().startsWith("image/")) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El archivo debe ser una imagen.");
+        }
+        if (image.getSize() > 10 * 1024 * 1024) {
+            throw new ResponseStatusException(HttpStatus.PAYLOAD_TOO_LARGE, "La imagen no puede superar los 10 MB.");
+        }
+        return Map.of("url", imgBBUploadService.upload(image.getBytes(), image.getOriginalFilename()));
+    }
+
     @GetMapping
     public List<ImagenProductoDto> findAll() {
         return imagenProductoService.findAll().stream().map(this::toDto).toList();
