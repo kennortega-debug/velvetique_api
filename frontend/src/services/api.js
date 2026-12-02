@@ -9,7 +9,8 @@ export function setBearerToken(token) {
 
 export async function apiRequest(path, { method = "GET", body, auth = true } = {}) {
   const headers = {};
-  const isFormData = typeof FormData !== "undefined" && body instanceof FormData;\n  if (body !== undefined && !isFormData) headers["Content-Type"] = "application/json";
+  const isFormData = typeof FormData !== "undefined" && body instanceof FormData;
+  if (body !== undefined && !isFormData) headers["Content-Type"] = "application/json";
   if (auth && bearerToken) headers.Authorization = `Bearer ${bearerToken}`;
 
   const response = await fetch(`${API_BASE_URL}${path}`, {
