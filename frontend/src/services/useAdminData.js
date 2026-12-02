@@ -118,14 +118,26 @@ export const useAdminData = () => {
       body: productoParaApi(producto),
     });
 
-    if (producto.image?.trim()) {
+    let imageUrl = producto.image?.trim() || "";
+
+    if (producto.imageFile) {
+      const formData = new FormData();
+      formData.append("image", producto.imageFile);
+      const upload = await apiRequest("/imagenes-producto/upload", {
+        method: "POST",
+        body: formData,
+      });
+      imageUrl = upload.url;
+    }
+
+    if (imageUrl) {
       await apiRequest(
         producto.imageId ? `/imagenes-producto/${producto.imageId}` : "/imagenes-producto",
         {
           method: producto.imageId ? "PUT" : "POST",
           body: {
             idProducto: saved.idProducto,
-            urlImagen: producto.image.trim(),
+            urlImagen: imageUrl,
             esPrincipal: true,
             orden: 0,
           },
