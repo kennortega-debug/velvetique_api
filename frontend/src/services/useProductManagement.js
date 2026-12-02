@@ -12,6 +12,7 @@ const productoVacio = {
   categoryId: "",
   brandId: "",
   image: "",
+  imageFile: null,\n  imagePreview: "",
   visible: true,
 };
 
